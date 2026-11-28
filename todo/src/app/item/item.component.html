@@ -1,0 +1,29 @@
+<div class="item">
+  <input
+    type="checkbox"
+    [id]="checkboxId"
+    [checked]="item.done"
+    (change)="item.done = !item.done"
+  />
+  <label [for]="checkboxId">{{ item.description }}</label>
+
+  @if (editable) {
+    <input
+      #editedItem
+      class="sm-text-input"
+      aria-label="Edit item description"
+      [value]="item.description"
+      (keyup.enter)="saveItem(editedItem.value)"
+    />
+
+    <div class="btn-wrapper">
+      <button class="btn" (click)="editable = false">Cancel</button>
+      <button class="btn btn-save" (click)="saveItem(editedItem.value)">Save</button>
+    </div>
+  } @else {
+    <div class="btn-wrapper">
+      <button class="btn" (click)="editable = true">Edit</button>
+      <button class="btn btn-warn" (click)="remove.emit()">Delete</button>
+    </div>
+  }
+</div>
